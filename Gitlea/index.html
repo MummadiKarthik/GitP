@@ -109,30 +109,39 @@ function update(){
     circle.style.background = `conic-gradient(green ${progress}%, red ${progress}% 100%)`;
 }
 
-function start(){
-    if(!isPause){
-        const value=timeInput.value.trim();
+function start() {
+  // Prevent multiple intervals from running at the same time
+  if (interval) return;
 
-        if(isNaN(value)||value<0){
-            alert("Please enter a valid value")
-            return
-        }
-        totaltime=value;
-        timeleft=totaltime
+  if (!isPause) {
+    let input = timeInput.value.trim();
+    let s = Number(input);
 
+    // Validate that input is a positive number
+    if (input === "" || isNaN(s) || s <= 0) {
+      alert("Please enter a valid time");
+      return;
     }
 
-    interval=setInterval(()=>{
-        if(timeleft<0){
-            clearInterval(interval)
-            interval=null
-        }else{
-            timeleft--;
-            timeDisplay.textContent=timeleft
-        }
-        update()
-    },1000)
+    totaltime = s;
+    timeleft = totaltime;
+    timeDisplay.textContent = timeleft; // Show initial time immediately
+  }
+
+  isPause = false;
+
+  interval = setInterval(() => {
+    if (timeleft <= 0) {
+      clearInterval(interval);
+      interval = null;
+    } else {
+      timeleft--;
+      timeDisplay.textContent = timeleft;
+      update();
+    }
+  }, 1000); // Run every 1000 milliseconds (1 second)
 }
+
 
 function pause(){
     clearInterval(interval)
