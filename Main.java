@@ -1,8 +1,14 @@
 import java.util.*;
+import java.util.StringJoiner.*;
 
 class Main {
     public static void main(String[] args) {
 
+
+        StringJoiner s=new StringJoiner();
+        s.add("hello");
+        s.add("world");
+        System.out.println(Arrays.toString(s));
         LinkedList<Integer> list = new LinkedList<>();
 
         list.add(10);
