@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <div id="demo">
+    <h2>The XMLHttpRequest Object</h2>
+    <button type="button" onclick="loadDoc()">Change Content</button>
+  </div>
+
+  <script>
+    function loadDoc() {
+      const xhttp = new XMLHttpRequest();
+      xhttp.onload = function() {
+        if (this.status == 200) {
+          const f = JSON.parse(this.responseText);
+           let output = "";
+          for (let i = 0; i < f.length; i++) {
+            output += "Id : " + f[i].id + "<br>"+" Name : "+f[i].name;
+          }
+          document.getElementById("demo").innerHTML = output;
+        }
+      };
+      // Make sure you request an .xml file and run this on a local server
+      xhttp.open("GET", "pos.json", true);
+      xhttp.send();
+    }
+  </script>
+</body>
+</html>
